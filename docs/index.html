@@ -23,8 +23,8 @@
 <div class="actions"><button class="button" type="submit">Generate weekly summary</button><button class="button secondary" id="reset" type="button">Reset example</button></div><p class="error" id="error" role="alert"></p></form>
 </section>
 <section class="panel"><div class="panel-head"><h2>Weekly reflection</h2><p class="muted">Illustrative coaching output</p></div><h3 style="font-size:13px;margin:15px 0 0;color:var(--muted);font-weight:600">Self-reported mood by day</h3><div class="chart" id="chart" role="img" aria-label="Mood chart"></div>
-<div class="coach" aria-live="polite"><h3>Simulated coach message</h3><p id="coach">Generate a summary to see an illustrative message.</p></div>
-<p class="notice">This demo uses deterministic calculations and a simple message template; the original Make automation passes its weekly aggregate to an AI module.</p></section>
+<div class="coach" aria-live="polite"><h3>Your weekly habit insights</h3><p id="coach"></p><p id="insight" style="margin-top:10px"></p><h3 style="margin-top:16px">Your challenge for next week</h3><p id="challenge"></p></div>
+<p class="notice">This demo uses deterministic calculations and data-dependent coaching rules, not a live AI model; the original Make automation passes its weekly aggregate to an AI module.</p></section>
 </div>
 <footer class="foot">Created by Hodaya Kakun | sAImplicity · <a href="https://github.com/hodaya73-prog/AI-Personal-Habit-Coach">Project documentation</a> · <a href="https://github.com/hodaya73-prog">Portfolio</a><br>For demonstration only; not medical guidance. Data is held in this page only and never sent or saved.</footer>
 </main>
@@ -35,7 +35,32 @@ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const fields=[['Sleep',0,24,0.1],['Movement',0,1440,1],['Water',0,100,1],['Mood',1,5,1]];
 const rows=document.getElementById('rows');
 function reset(){rows.replaceChildren();sample.forEach((day,i)=>{const row=document.createElement('tr');const label=document.createElement('td');label.textContent=days[i];row.append(label);day.forEach((n,j)=>{const cell=document.createElement('td');const input=document.createElement('input');input.type='number';input.required=true;input.min=fields[j][1];input.max=fields[j][2];input.step=fields[j][3];input.value=n;input.setAttribute('aria-label',days[i]+' '+fields[j][0]);cell.append(input);row.append(cell)});rows.append(row)});summarize()}
-function summarize(){const data=Array.from(rows.querySelectorAll('tr')).map(r=>Array.from(r.querySelectorAll('input')).map(x=>x.valueAsNumber));const all=[...rows.querySelectorAll('input')];if(all.some(x=>!x.validity.valid)){document.getElementById('error').textContent='Check that each field contains a value within the indicated range.';return}document.getElementById('error').textContent='';const total=i=>data.reduce((s,r)=>s+r[i],0),avg=i=>total(i)/data.length;document.getElementById('sleep').textContent=avg(0).toFixed(1);document.getElementById('movement').textContent=total(1);document.getElementById('water').textContent=avg(2).toFixed(1);document.getElementById('mood').textContent=avg(3).toFixed(1);const chart=document.getElementById('chart');chart.replaceChildren();chart.setAttribute('aria-label','Self-reported mood: '+data.map((r,i)=>days[i]+' '+r[3]).join(', '));data.forEach((r,i)=>{const group=document.createElement('div');group.className='bar-group';const value=document.createElement('span');value.className='bar-value';value.textContent=r[3];const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('div');bar.className='bar';bar.style.height=(r[3]/5*100)+'%';track.append(bar);const label=document.createElement('span');label.className='bar-label';label.textContent=days[i];group.append(value,track,label);chart.append(group)});const highest=Math.max(...data.map(r=>r[3]));const best=data.map((r,i)=>r[3]===highest?days[i]:null).filter(Boolean).join(', ');document.getElementById('coach').textContent='You completed seven check-ins, with an average self-rating of '+avg(3).toFixed(1)+' out of 5. Your highest mood score was '+highest+' ('+best+'). For next week, choose one small habit that feels realistic and continue recording how each day goes. The data shows patterns, not causes.';}
+function coachingMessage(data, days){
+  const total=i=>data.reduce((s,r)=>s+r[i],0);
+  const avg=i=>total(i)/data.length;
+  const summary=`You completed seven check-ins, averaging ${avg(0).toFixed(1)} hours of sleep, ${avg(2).toFixed(1)} glasses of water and a mood rating of ${avg(3).toFixed(1)}/5, with ${total(1)} minutes of movement.`;
+  const fullDays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const candidates=[1,0,2].map(metric=>{
+    const low=Math.min(...data.map(r=>r[metric]));
+    const i=data.findIndex(r=>r[metric]===low&&r[3]<avg(3));
+    return {metric,low,i};
+  });
+  const c=candidates.find(({metric,low,i})=>i>=0&&low<avg(metric));
+  let insight,challenge;
+  if(c){
+    const {metric,low,i}=c,day=fullDays[i],mood=data[i][3];
+    const labels={0:'hours of sleep',1:'minutes of movement',2:'glasses of water'};
+    insight=`On ${day}, you recorded ${low} ${labels[metric]} (the week's lowest) and a mood of ${mood}/5, below your weekly average. This is an observation, not proof of a cause.`;
+    if(metric===1)challenge=`Next ${day}, try adding a comfortable 10-minute walk if it suits you. Record your mood as usual and compare it with this week's ${mood}/5.`;
+    else if(metric===0)challenge=`Next ${day}, try a 10-minute screen-free wind-down before your usual bedtime. Record your sleep and mood the next day to see how they compare.`;
+    else challenge=`Next ${day}, set one reminder to check and log your water intake. Compare your record and mood with this week's check-in, without assuming one causes the other.`;
+  }else{
+    insight=`There is no clear low-habit and below-average-mood overlap in this week's data. ${Math.max(...data.map(r=>r[3]))===Math.min(...data.map(r=>r[3]))?'Mood ratings were consistent across the week.':'Mood ratings varied, but no simple explanation is established.'}`;
+    challenge='Next week, choose one consistent time for your daily check-in and note one activity you enjoyed. Compare your seven mood ratings at the end of the week.';
+  }
+  return {summary,insight,challenge};
+}
+function summarize(){const data=Array.from(rows.querySelectorAll('tr')).map(r=>Array.from(r.querySelectorAll('input')).map(x=>x.valueAsNumber));const all=[...rows.querySelectorAll('input')];if(all.some(x=>!x.validity.valid)){document.getElementById('error').textContent='Check that each field contains a value within the indicated range.';return}document.getElementById('error').textContent='';const total=i=>data.reduce((s,r)=>s+r[i],0),avg=i=>total(i)/data.length;document.getElementById('sleep').textContent=avg(0).toFixed(1);document.getElementById('movement').textContent=total(1);document.getElementById('water').textContent=avg(2).toFixed(1);document.getElementById('mood').textContent=avg(3).toFixed(1);const chart=document.getElementById('chart');chart.replaceChildren();chart.setAttribute('aria-label','Self-reported mood: '+data.map((r,i)=>days[i]+' '+r[3]).join(', '));data.forEach((r,i)=>{const group=document.createElement('div');group.className='bar-group';const value=document.createElement('span');value.className='bar-value';value.textContent=r[3];const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('div');bar.className='bar';bar.style.height=(r[3]/5*100)+'%';track.append(bar);const label=document.createElement('span');label.className='bar-label';label.textContent=days[i];group.append(value,track,label);chart.append(group)});const result=coachingMessage(data,days);document.getElementById('coach').textContent=result.summary;document.getElementById('insight').textContent=result.insight;document.getElementById('challenge').textContent=result.challenge;}
 document.getElementById('habit-form').addEventListener('submit',e=>{e.preventDefault();summarize()});document.getElementById('reset').addEventListener('click',reset);reset();
 </script>
 </body></html>
