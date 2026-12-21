@@ -1,0 +1,128 @@
+{
+  "name": "Personal Habit Manager (v1 – original, kept for reference)",
+  "metadata": {
+    "version": 1,
+    "instant": false
+  },
+  "scheduling": {
+    "type": "daily",
+    "time": "21:00"
+  },
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": "<GMAIL_CONNECTION>"
+      },
+      "mapper": {
+        "to": [
+          "you@example.com"
+        ],
+        "subject": "תזכורת: מילוי מעקב ההרגלים היומי",
+        "bodyType": "rawHtml",
+        "content": "<div dir=\"rtl\" style=\"font-family:Arial,sans-serif;font-size:16px\"><p>היי 👋</p><p>הגיע הזמן למלא את טופס ההרגלים היומי (שינה, ספורט, מים ומצב רוח). לוקח פחות מדקה.</p><p><a href=\"https://docs.google.com/forms/d/<FORM_ID>/viewform\">למילוי הטופס</a></p></div>"
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "filter": {
+        "name": "רק ביום ראשון - סיכום שבועי",
+        "conditions": [
+          [
+            {
+              "a": "{{formatDate(now; \"dddd\"; \"Asia/Jerusalem\")}}",
+              "b": "Sunday",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": "<GOOGLE_SHEETS_CONNECTION>"
+      },
+      "mapper": {
+        "from": "drive",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "sheetId": "תגובות לטופס 1",
+        "includesHeaders": true,
+        "tableFirstRow": "A1:Z1",
+        "orderBy": "__ROW_NUMBER__",
+        "fieldType": "number",
+        "sortOrder": "desc",
+        "limit": 7
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 2
+      },
+      "mapper": {
+        "line": "{{2.`0`}} | שינה: {{2.`1`}} שעות | ספורט: {{2.`2`}} דקות | מים: {{2.`3`}} כוסות | מצב רוח: {{2.`4`}}/5",
+        "sleep": "{{2.`1`}}",
+        "sport": "{{2.`2`}}",
+        "water": "{{2.`3`}}",
+        "mood": "{{2.`4`}}"
+      }
+    },
+    {
+      "id": 4,
+      "module": "ai-tools:Ask",
+      "version": 2,
+      "parameters": {
+        "model": "medium",
+        "makeConnectionId": "<MAKE_AI_CONNECTION>"
+      },
+      "mapper": {
+        "input": "אתה מאמן הרגלים אישי, חם וענייני. להלן הנתונים היומיים של השבוע האחרון (יום לכל שורה, מופרדים בנקודה-פסיק): {{join(map(3.array; \"line\"); \" ; \")}}\n\nממוצעים: שינה {{round(average(map(3.array; \"sleep\")); 1)}} שעות, מים {{round(average(map(3.array; \"water\")); 1)}} כוסות, מצב רוח {{round(average(map(3.array; \"mood\")); 1)}}/5. סך ספורט: {{sum(map(3.array; \"sport\"))}} דקות.\n\nכתוב בעברית, עד 100 מילים, בלי כותרות: (1) משפט סיכום על השבוע, (2) מגמה או קשר בולט בין הנתונים (למשל בין ספורט, שינה ומצב רוח), (3) המלצה אחת קונקרטית לשבוע הבא. בלי אימוג'ים מרובים."
+      }
+    },
+    {
+      "id": 5,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "<GOOGLE_SHEETS_CONNECTION>"
+      },
+      "mapper": {
+        "mode": "map",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "sheetId": "Weekly Summary",
+        "tableFirstRow": "A1:Z1",
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false,
+        "values": {
+          "0": "{{formatDate(addDays(now; -6); \"YYYY-MM-DD\")}}",
+          "1": "{{round(average(map(3.array; \"sleep\")); 1)}}",
+          "2": "{{sum(map(3.array; \"sport\"))}}",
+          "3": "{{round(average(map(3.array; \"water\")); 1)}}",
+          "4": "{{round(average(map(3.array; \"mood\")); 1)}}",
+          "5": "{{4.answer}}"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": "<GMAIL_CONNECTION>"
+      },
+      "mapper": {
+        "to": [
+          "you@example.com"
+        ],
+        "subject": "הסיכום השבועי שלך: מנהל ההרגלים האישי",
+        "bodyType": "rawHtml",
+        "content": "<div dir=\"rtl\" style=\"font-family:Arial,sans-serif;font-size:16px\"><h2>הסיכום השבועי שלך</h2><p>שינה ממוצעת: {{round(average(map(3.array; \"sleep\")); 1)}} שעות<br>ספורט: {{sum(map(3.array; \"sport\"))}} דקות<br>מים ממוצע: {{round(average(map(3.array; \"water\")); 1)}} כוסות<br>מצב רוח ממוצע: {{round(average(map(3.array; \"mood\")); 1)}}/5</p><p>{{4.answer}}</p></div>"
+      }
+    }
+  ]
+}

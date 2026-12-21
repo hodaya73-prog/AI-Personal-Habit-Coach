@@ -1,0 +1,17 @@
+{
+  "name": "ai-personal-habit-coach",
+  "version": "2.0.0",
+  "description": "Weekly habit coaching that reports the right week: missing days named, duplicates collapsed, one measurable goal. Fictional data only.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node evals/run-evals.js",
+    "mutation": "node scripts/mutation-check.js",
+    "report": "node scripts/build-report.js",
+    "check": "npm test && npm run eval && npm run mutation"
+  }
+}

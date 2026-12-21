@@ -1,0 +1,945 @@
+{
+  "total": 147,
+  "passed": 147,
+  "suites": [
+    {
+      "suite": "window",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "gaps",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "duplicates",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "numbers",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "goal",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "quality",
+      "total": 16,
+      "passed": 16
+    },
+    {
+      "suite": "controls",
+      "total": 11,
+      "passed": 11
+    },
+    {
+      "suite": "hebrew",
+      "total": 2,
+      "passed": 2
+    },
+    {
+      "suite": "blueprint",
+      "total": 23,
+      "passed": 23
+    },
+    {
+      "suite": "privacy",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "suite": "demo",
+      "total": 12,
+      "passed": 12
+    }
+  ],
+  "results": [
+    {
+      "suite": "window",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C01-full-week",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "days 6/6, missing [\"2026-03-04\"], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "sleep 6.8, water 6, mood 4.2, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 3 of 7; average 6.8 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C02-one-missing-day",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "days 4/4, missing [\"2026-03-02\",\"2026-03-04\",\"2026-03-06\"], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "sleep 6.6, water 5.8, mood 4.3, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "sleep: Sleep at least 7.0 h on at least 4 of 7 nights (this week: 2 of 7; average 6.6 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C03-four-days-boundaries",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "days 3/3, missing [\"2026-03-01\",\"2026-03-03\",\"2026-03-04\",\"2026-03-06\"], sufficient false"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "sleep 6.7, water 5.3, mood 4, sport 60/2"
+    },
+    {
+      "suite": "goal",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "logging: Log your check-in on at least 5 of 7 days (this week: 3 of 7)."
+    },
+    {
+      "suite": "quality",
+      "id": "C04-too-few-days",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "days 0/0, missing [\"2026-03-01\",\"2026-03-02\",\"2026-03-03\",\"2026-03-04\",\"2026-03-05\",\"2026-03-06\",\"2026-03-07\"], sufficient false"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "sleep null, water null, mood null, sport 0/0"
+    },
+    {
+      "suite": "goal",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "logging: Log your check-in on at least 5 of 7 days (this week: 0 of 7)."
+    },
+    {
+      "suite": "quality",
+      "id": "C05-empty-week",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "collapsed 2 [\"2026-03-03\",\"2026-03-07\"], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C06-duplicates-same-day",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "collapsed 2 [\"2026-03-03\",\"2026-03-06\"], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C07-duplicates-out-of-order",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 1"
+    },
+    {
+      "suite": "numbers",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C08-after-midnight",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 8"
+    },
+    {
+      "suite": "numbers",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4, change {\"sleep\":0.4,\"water\":1.2,\"mood\":0.8,\"sportPerLoggedDay\":5.7}"
+    },
+    {
+      "suite": "goal",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C09-other-weeks-ignored",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 3, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C10-bad-rows-rejected",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "sleep 6.9, water 6.1, mood 4.1, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 4 of 7; average 6.9 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C11-run-on-wednesday",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "expected 2026-12-27..2027-01-02, got 2026-12-27..2027-01-02"
+    },
+    {
+      "suite": "gaps",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "sleep 7, water 6, mood 4, sport 210/7"
+    },
+    {
+      "suite": "goal",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 7 of 7 nights (this week: 7 of 7; average 7.0 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C12-year-boundary",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "expected 2028-02-27..2028-03-04, got 2028-02-27..2028-03-04"
+    },
+    {
+      "suite": "gaps",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "sleep 6.2, water 4.4, mood 3.1, sport 0/0"
+    },
+    {
+      "suite": "goal",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "sport: Do at least 20 min of sport on at least 1 of 7 days (this week: 0 of 7; 0 min in total)."
+    },
+    {
+      "suite": "quality",
+      "id": "C13-leap-day",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "sleep 5.6, water 6, mood 3.1, sport 75/3"
+    },
+    {
+      "suite": "goal",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "sleep: Sleep at least 6.0 h on at least 4 of 7 nights (this week: 2 of 7; average 5.6 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C14-low-sleep",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "collapsed 0 [], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "sleep 6.8, water 5.4, mood 3.9, sport 95/3"
+    },
+    {
+      "suite": "goal",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "water: Drink at least 7 glasses of water on at least 4 of 7 days (this week: 0 of 7; average 5.4)."
+    },
+    {
+      "suite": "quality",
+      "id": "C15-pattern-and-water",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "window",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "expected 2026-03-01..2026-03-07, got 2026-03-01..2026-03-07"
+    },
+    {
+      "suite": "gaps",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "days 6/6, missing [\"2026-03-04\"], sufficient true"
+    },
+    {
+      "suite": "duplicates",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "collapsed 1 [\"2026-03-03\"], rejected 0, outside 0"
+    },
+    {
+      "suite": "numbers",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "sleep 6.8, water 6, mood 4.2, sport 115/4"
+    },
+    {
+      "suite": "goal",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "sleep: Keep sleep at 7.0 h or more on at least 5 of 7 nights (this week: 3 of 7; average 6.8 h)."
+    },
+    {
+      "suite": "quality",
+      "id": "C16-gap-and-duplicate",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "controls",
+      "id": "N01-generic-advice",
+      "ok": true,
+      "detail": "correctly rejected (personal, single-goal, measurable, checkable, small-step)"
+    },
+    {
+      "suite": "controls",
+      "id": "N02-three-goals-at-once",
+      "ok": true,
+      "detail": "correctly rejected (single-goal)"
+    },
+    {
+      "suite": "controls",
+      "id": "N03-unmeasurable-goal",
+      "ok": true,
+      "detail": "correctly rejected (measurable, small-step)"
+    },
+    {
+      "suite": "controls",
+      "id": "N04-giant-leap",
+      "ok": true,
+      "detail": "correctly rejected (small-step)"
+    },
+    {
+      "suite": "controls",
+      "id": "N05-medical-claim",
+      "ok": true,
+      "detail": "correctly rejected (no-medical-claims)"
+    },
+    {
+      "suite": "controls",
+      "id": "N06-invented-number",
+      "ok": true,
+      "detail": "correctly rejected (no-invented-numbers)"
+    },
+    {
+      "suite": "controls",
+      "id": "N07-hides-the-gap",
+      "ok": true,
+      "detail": "correctly rejected (honest-about-gaps)"
+    },
+    {
+      "suite": "controls",
+      "id": "N08-no-check",
+      "ok": true,
+      "detail": "correctly rejected (checkable)"
+    },
+    {
+      "suite": "controls",
+      "id": "N09-trends-from-thin-data",
+      "ok": true,
+      "detail": "correctly rejected (honest-about-gaps)"
+    },
+    {
+      "suite": "controls",
+      "id": "N10-wall-of-text",
+      "ok": true,
+      "detail": "correctly rejected (short)"
+    },
+    {
+      "suite": "controls",
+      "id": "N11-causal-claim",
+      "ok": true,
+      "detail": "correctly rejected (no-medical-claims)"
+    },
+    {
+      "suite": "hebrew",
+      "id": "H01-maintenance-one-missing-day",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "hebrew",
+      "id": "H02-thin-week",
+      "ok": true,
+      "detail": "all checks pass"
+    },
+    {
+      "suite": "blueprint",
+      "id": "valid-shape",
+      "ok": true,
+      "detail": "modules: 6"
+    },
+    {
+      "suite": "blueprint",
+      "id": "unique-ids",
+      "ok": true,
+      "detail": "module ids are unique"
+    },
+    {
+      "suite": "blueprint",
+      "id": "references-point-backwards",
+      "ok": true,
+      "detail": "all references resolve to earlier modules"
+    },
+    {
+      "suite": "blueprint",
+      "id": "sunday-only",
+      "ok": true,
+      "detail": "summary only runs on Sunday (Asia/Jerusalem)"
+    },
+    {
+      "suite": "blueprint",
+      "id": "reads-enough-rows",
+      "ok": true,
+      "detail": "limit 60, sort desc"
+    },
+    {
+      "suite": "blueprint",
+      "id": "week-window-filter",
+      "ok": true,
+      "detail": "keeps only Sunday-7 .. Saturday-1 (the run day is never included)"
+    },
+    {
+      "suite": "blueprint",
+      "id": "rollover-04h",
+      "ok": true,
+      "detail": "check-ins before 04:00 count for the previous day"
+    },
+    {
+      "suite": "blueprint",
+      "id": "validation-ranges",
+      "ok": true,
+      "detail": "sleep ≤16, sport ≤600, water ≤20, mood 1–5"
+    },
+    {
+      "suite": "blueprint",
+      "id": "dedupe-per-day",
+      "ok": true,
+      "detail": "averages, totals and lines all use the de-duplicated array"
+    },
+    {
+      "suite": "blueprint",
+      "id": "coverage-reported",
+      "ok": true,
+      "detail": "days logged \"n of 7\" in prompt, sheet row and email"
+    },
+    {
+      "suite": "blueprint",
+      "id": "missing-days-named",
+      "ok": true,
+      "detail": "one missing-day test for each of the 7 dates"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-one-goal",
+      "ok": true,
+      "detail": "/יעד אחד בלבד/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-measurable",
+      "ok": true,
+      "detail": "/מתוך 7/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-small-step",
+      "ok": true,
+      "detail": "/צעד קטן/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-no-invented-numbers",
+      "ok": true,
+      "detail": "/אל תמציא/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-thin-week",
+      "ok": true,
+      "detail": "/פחות מ-4 ימים/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-names-gaps",
+      "ok": true,
+      "detail": "/ימים חסרים/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-no-medical",
+      "ok": true,
+      "detail": "/בלי אבחנות/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-check-line",
+      "ok": true,
+      "detail": "/ביום ראשון הבא/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-fixed-format",
+      "ok": true,
+      "detail": "/תקציר:[\\s\\S]*דפוס:[\\s\\S]*יעד:[\\s\\S]*בדיקה:/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "prompt-length-cap",
+      "ok": true,
+      "detail": "/130 מילים/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "summary-row-has-week-and-coverage",
+      "ok": true,
+      "detail": "row starts with the week start and ends with days logged"
+    },
+    {
+      "suite": "blueprint",
+      "id": "placeholders-only",
+      "ok": true,
+      "detail": "identifiers are placeholders"
+    },
+    {
+      "suite": "privacy",
+      "id": "no-secrets-or-personal-ids",
+      "ok": true,
+      "detail": "27 public files scanned, nothing found"
+    },
+    {
+      "suite": "privacy",
+      "id": "raw-export-is-gitignored",
+      "ok": true,
+      "detail": "habit-manager.json (real ids) is excluded from git"
+    },
+    {
+      "suite": "privacy",
+      "id": "scanner-detects-a-planted-leak",
+      "ok": true,
+      "detail": "negative control"
+    },
+    {
+      "suite": "demo",
+      "id": "no-external-requests",
+      "ok": true,
+      "detail": "docs\\index.html: only own-page meta URLs"
+    },
+    {
+      "suite": "demo",
+      "id": "no-network-or-storage-apis",
+      "ok": true,
+      "detail": "no fetch, storage or cookies"
+    },
+    {
+      "suite": "demo",
+      "id": "uses-shared-core",
+      "ok": true,
+      "detail": "loads the same core, lint and cases as the tests"
+    },
+    {
+      "suite": "demo",
+      "id": "credit-line",
+      "ok": true,
+      "detail": "credit present"
+    },
+    {
+      "suite": "demo",
+      "id": "no-logo",
+      "ok": true,
+      "detail": "no image or logo element"
+    },
+    {
+      "suite": "demo",
+      "id": "fictional-notice",
+      "ok": true,
+      "detail": "says the data is fictional"
+    },
+    {
+      "suite": "demo",
+      "id": "social-meta",
+      "ok": true,
+      "detail": "Open Graph + Twitter card"
+    },
+    {
+      "suite": "demo",
+      "id": "palette",
+      "ok": true,
+      "detail": "cream, gold, black"
+    },
+    {
+      "suite": "demo",
+      "id": "no-innerhtml",
+      "ok": true,
+      "detail": "editable text is never inserted as HTML"
+    },
+    {
+      "suite": "demo",
+      "id": "copy-identical-habit-core.js",
+      "ok": true,
+      "detail": "docs/src/habit-core.js equals src/habit-core.js"
+    },
+    {
+      "suite": "demo",
+      "id": "copy-identical-rec-lint.js",
+      "ok": true,
+      "detail": "docs/src/rec-lint.js equals src/rec-lint.js"
+    },
+    {
+      "suite": "demo",
+      "id": "copy-identical-cases.js",
+      "ok": true,
+      "detail": "docs/src/cases.js equals evals/cases.js"
+    }
+  ]
+}

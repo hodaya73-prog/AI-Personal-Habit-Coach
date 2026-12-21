@@ -1,0 +1,76 @@
+{
+  "total": 10,
+  "caught": 10,
+  "rows": [
+    {
+      "id": "M1",
+      "bug": "oldest check-in wins instead of the latest",
+      "from": "e.sortKey > cur.sortKey ||",
+      "to": "e.sortKey < cur.sortKey ||",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M2",
+      "bug": "week window includes the run day (off-by-one)",
+      "from": "-(dayOfWeek(runDate) + 1)",
+      "to": "-dayOfWeek(runDate)",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M3",
+      "bug": "missing days counted as zeros in the sleep average",
+      "from": "avgSleep: round1(mean(inWeek.map((e) => e.sleep))),",
+      "to": "avgSleep: round1(inWeek.reduce((s, e) => s + e.sleep, 0) / 7),",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M4",
+      "bug": "no 04:00 rollover for after-midnight check-ins",
+      "from": "DAY_ROLLOVER_HOUR: 4",
+      "to": "DAY_ROLLOVER_HOUR: 0",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M5",
+      "bug": "out-of-range values are accepted",
+      "from": "if (n < lo || n > hi) {",
+      "to": "if (false) {",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M6",
+      "bug": "trends are claimed from a single logged day",
+      "from": "MIN_DAYS_FOR_TRENDS: 4",
+      "to": "MIN_DAYS_FOR_TRENDS: 1",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M7",
+      "bug": "sleep goal jumps far above the current average",
+      "from": "ceilHalf(s.avgSleep + 0.25)",
+      "to": "ceilHalf(s.avgSleep + 2)",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M8",
+      "bug": "bad rows are not rejected before de-duplication",
+      "from": "if (Number.isNaN(n)) {",
+      "to": "if (false) {",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M9",
+      "bug": "a mood of 0 is accepted although the scale starts at 1",
+      "from": "mood: [1, 5]",
+      "to": "mood: [0, 5]",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M10",
+      "bug": "goal ties break in the wrong order",
+      "from": "g.gap > b.gap + 1e-9 ? g : b",
+      "to": "g.gap >= b.gap ? g : b",
+      "status": "caught by tests + evals"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "name": "Personal Habit Manager",
+  "metadata": {
+    "version": 2,
+    "instant": false
+  },
+  "scheduling": {
+    "type": "daily",
+    "time": "21:00"
+  },
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": "<GMAIL_CONNECTION>"
+      },
+      "mapper": {
+        "to": [
+          "you@example.com"
+        ],
+        "subject": "תזכורת: מילוי מעקב ההרגלים היומי",
+        "bodyType": "rawHtml",
+        "content": "<div dir=\"rtl\" style=\"font-family:Arial,sans-serif;font-size:16px\"><p>היי</p><p>הגיע הזמן למלא את טופס ההרגלים היומי (שינה, ספורט, מים ומצב רוח). לוקח פחות מדקה.</p><p><a href=\"https://docs.google.com/forms/d/<FORM_ID>/viewform\">למילוי הטופס</a></p></div>"
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "filter": {
+        "name": "רק ביום ראשון - סיכום שבועי",
+        "conditions": [
+          [
+            {
+              "a": "{{formatDate(now; \"dddd\"; \"Asia/Jerusalem\")}}",
+              "b": "Sunday",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": "<GOOGLE_SHEETS_CONNECTION>"
+      },
+      "mapper": {
+        "from": "drive",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "sheetId": "תגובות לטופס 1",
+        "includesHeaders": true,
+        "tableFirstRow": "A1:Z1",
+        "orderBy": "__ROW_NUMBER__",
+        "fieldType": "number",
+        "sortOrder": "desc",
+        "limit": 60
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "filter": {
+        "name": "שבוע שהסתיים אתמול, ערכים תקינים",
+        "conditions": [
+          [
+            {
+              "a": "{{formatDate(addHours(parseDate(2.`0`; \"DD/MM/YYYY HH:mm:ss\"; \"Asia/Jerusalem\"); -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}",
+              "o": "date:greaterorequal",
+              "b": "{{formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}"
+            },
+            {
+              "a": "{{formatDate(addHours(parseDate(2.`0`; \"DD/MM/YYYY HH:mm:ss\"; \"Asia/Jerusalem\"); -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}",
+              "o": "date:lessorequal",
+              "b": "{{formatDate(addDays(now; -1); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}"
+            },
+            {
+              "a": "{{2.`1`}}",
+              "o": "number:greaterorequal",
+              "b": "0"
+            },
+            {
+              "a": "{{2.`1`}}",
+              "o": "number:lessorequal",
+              "b": "16"
+            },
+            {
+              "a": "{{2.`2`}}",
+              "o": "number:greaterorequal",
+              "b": "0"
+            },
+            {
+              "a": "{{2.`2`}}",
+              "o": "number:lessorequal",
+              "b": "600"
+            },
+            {
+              "a": "{{2.`3`}}",
+              "o": "number:greaterorequal",
+              "b": "0"
+            },
+            {
+              "a": "{{2.`3`}}",
+              "o": "number:lessorequal",
+              "b": "20"
+            },
+            {
+              "a": "{{2.`4`}}",
+              "o": "number:greaterorequal",
+              "b": "1"
+            },
+            {
+              "a": "{{2.`4`}}",
+              "o": "number:lessorequal",
+              "b": "5"
+            }
+          ]
+        ]
+      },
+      "parameters": {
+        "feeder": 2
+      },
+      "mapper": {
+        "date": "{{formatDate(addHours(parseDate(2.`0`; \"DD/MM/YYYY HH:mm:ss\"; \"Asia/Jerusalem\"); -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}",
+        "line": "{{formatDate(addHours(parseDate(2.`0`; \"DD/MM/YYYY HH:mm:ss\"; \"Asia/Jerusalem\"); -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}} | שינה: {{2.`1`}} שעות | ספורט: {{2.`2`}} דקות | מים: {{2.`3`}} כוסות | מצב רוח: {{2.`4`}}/5",
+        "sleep": "{{2.`1`}}",
+        "sport": "{{2.`2`}}",
+        "water": "{{2.`3`}}",
+        "mood": "{{2.`4`}}"
+      }
+    },
+    {
+      "id": 4,
+      "module": "ai-tools:Ask",
+      "version": 2,
+      "parameters": {
+        "model": "medium",
+        "makeConnectionId": "<MAKE_AI_CONNECTION>"
+      },
+      "mapper": {
+        "input": "אתה מאמן הרגלים אישי: חם, ענייני ומדויק. כתוב בעברית.\n\nהשבוע שמדווחים עליו: {{formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}} עד {{formatDate(addDays(now; -1); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}} (ראשון עד שבת).\nימים שמולאו: {{length(distinct(3.array; \"date\"))}} מתוך 7. ימים חסרים (תאריכים): {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -6); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -6); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -5); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -5); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -4); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -3); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -3); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -2); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -2); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}} {{if(contains(map(distinct(3.array; \"date\"); \"date\"); formatDate(addDays(now; -1); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")); \"\"; formatDate(addDays(now; -1); \"YYYY-MM-DD\"; \"Asia/Jerusalem\"))}}\nכפילויות שאוחדו (נשמרה ההגשה האחרונה של כל יום): {{length(3.array) - length(distinct(3.array; \"date\"))}}\n\nנתונים יומיים (שורה ליום, אחרי איחוד כפילויות): {{join(map(distinct(3.array; \"date\"); \"line\"); \" ; \")}}\nממוצעים על הימים שמולאו בלבד (ימים חסרים אינם נספרים כאפס): שינה {{round(average(map(distinct(3.array; \"date\"); \"sleep\")); 1)}} שעות, מים {{round(average(map(distinct(3.array; \"date\"); \"water\")); 1)}} כוסות, מצב רוח {{round(average(map(distinct(3.array; \"date\"); \"mood\")); 1)}}/5. סך ספורט: {{sum(map(distinct(3.array; \"date\"); \"sport\"))}} דקות.\n\nכללים מחייבים:\n1. השתמש רק במספרים שמופיעים למעלה. אל תמציא ואל תחשב מספרים חדשים חוץ מיעד.\n2. אם מולאו פחות מ-4 ימים: אל תתאר מגמות. היעד היחיד הוא למלא את הטופס ב-5 ימים מתוך 7.\n3. אם חסרים ימים, אמור זאת במפורש בתקציר (\"מילאת N מתוך 7 ימים\") וציין אילו.\n4. יעד אחד בלבד, מדיד, בצורה \"לפחות X ב-N ימים/לילות מתוך 7\", עם צעד קטן מהמצב הנוכחי: שינה עד כ-שעה מעל הממוצע, מים עד כוס-שתיים מעל הממוצע, ספורט יום אחד נוסף. בחר את ההרגל הרחוק ביותר מהיעד: שינה 7 שעות, ספורט 3 ימים של 20 דקות לפחות, מים 6 כוסות.\n5. קשר בין הרגלים הוא תצפית בלבד, לא הוכחה לסיבה. בלי אבחנות, בלי טענות רפואיות.\n6. בדיקה: משפט אחד שאומר איך תבדקי את היעד בסיכום ביום ראשון הבא.\n\nפורמט הפלט, בדיוק ארבע שורות, עד 130 מילים בסך הכול, בלי כותרות נוספות ובלי רשימות:\nתקציר: ...\nדפוס: ...\nיעד: ...\nבדיקה: ..."
+      }
+    },
+    {
+      "id": 5,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": "<GOOGLE_SHEETS_CONNECTION>"
+      },
+      "mapper": {
+        "mode": "map",
+        "spreadsheetId": "<SPREADSHEET_ID>",
+        "sheetId": "Weekly Summary",
+        "tableFirstRow": "A1:Z1",
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false,
+        "values": {
+          "0": "{{formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}",
+          "1": "{{round(average(map(distinct(3.array; \"date\"); \"sleep\")); 1)}}",
+          "2": "{{sum(map(distinct(3.array; \"date\"); \"sport\"))}}",
+          "3": "{{round(average(map(distinct(3.array; \"date\"); \"water\")); 1)}}",
+          "4": "{{round(average(map(distinct(3.array; \"date\"); \"mood\")); 1)}}",
+          "5": "{{4.answer}}",
+          "6": "{{length(distinct(3.array; \"date\"))}} of 7"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": "<GMAIL_CONNECTION>"
+      },
+      "mapper": {
+        "to": [
+          "you@example.com"
+        ],
+        "subject": "הסיכום השבועי שלך: מנהל ההרגלים האישי",
+        "bodyType": "rawHtml",
+        "content": "<div dir=\"rtl\" style=\"font-family:Arial,sans-serif;font-size:16px\"><h2>הסיכום השבועי שלך</h2><p>השבוע: {{formatDate(addDays(now; -7); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}} עד {{formatDate(addDays(now; -1); \"YYYY-MM-DD\"; \"Asia/Jerusalem\")}}<br>ימים שמולאו: {{length(distinct(3.array; \"date\"))}} מתוך 7</p><p>שינה ממוצעת: {{round(average(map(distinct(3.array; \"date\"); \"sleep\")); 1)}} שעות<br>ספורט: {{sum(map(distinct(3.array; \"date\"); \"sport\"))}} דקות<br>מים ממוצע: {{round(average(map(distinct(3.array; \"date\"); \"water\")); 1)}} כוסות<br>מצב רוח ממוצע: {{round(average(map(distinct(3.array; \"date\"); \"mood\")); 1)}}/5</p><p style=\"white-space:pre-line\">{{4.answer}}</p><p style=\"color:#777;font-size:13px\">הממוצעים מחושבים על הימים שמולאו בלבד. אם נשלחו כמה טפסים באותו יום, נספרת ההגשה האחרונה.</p></div>"
+      }
+    }
+  ]
+}

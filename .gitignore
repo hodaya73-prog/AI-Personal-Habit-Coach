@@ -1,0 +1,20 @@
+# The raw Make export contains account and connection identifiers: keep it local.
+/habit-manager.json
+
+# Local tooling and generated working files
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+/video/.cache/
+/video/renders/tmp/
+/scratch/
+
+# HyperFrames working files and large renders (the video is delivered separately)
+/video/.hyperframes/
+/video/snaps/
+/video/renders/
+/video/node_modules/
+/assets-out/*.mp4

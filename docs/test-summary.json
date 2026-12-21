@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-21",
+  "node": "v24.19.0",
+  "pass": true,
+  "unit": {
+    "total": 44,
+    "pass": 44,
+    "fail": 0
+  },
+  "evals": {
+    "total": 147,
+    "passed": 147
+  },
+  "mutation": {
+    "total": 10,
+    "caught": 10
+  }
+}
