@@ -1,6 +1,6 @@
 {
-  "total": 10,
-  "caught": 10,
+  "total": 11,
+  "caught": 11,
   "rows": [
     {
       "id": "M1",
@@ -63,6 +63,13 @@
       "bug": "a mood of 0 is accepted although the scale starts at 1",
       "from": "mood: [1, 5]",
       "to": "mood: [0, 5]",
+      "status": "caught by tests + evals"
+    },
+    {
+      "id": "M11",
+      "bug": "the report labels a missing day as measured",
+      "from": "status: measured.has(date) ? 'measured' : 'missing'",
+      "to": "status: 'measured'",
       "status": "caught by tests + evals"
     },
     {

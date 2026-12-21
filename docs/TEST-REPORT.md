@@ -6,23 +6,23 @@ Generated 2026-12-21 on Node v24.19.0. All data is fictional. Nothing was sent t
 
 | Layer | Passed | Total |
 |---|---:|---:|
-| Unit tests (`npm test`) | 44 | 44 |
-| Evals (`npm run eval`) | 147 | 147 |
-| Mutation check (`npm run mutation`) — injected bugs caught | 10 | 10 |
+| Unit tests (`npm test`) | 47 | 47 |
+| Evals (`npm run eval`) | 165 | 165 |
+| Mutation check (`npm run mutation`) — injected bugs caught | 11 | 11 |
 
 ## Evals by suite
 
 | Suite | Passed | What it proves |
 |---|---:|---|
 | window | 16/16 | the reporting week is the last complete Sunday–Saturday week; the run day is never included |
-| gaps | 16/16 | missing days are named, "n of 7" is reported, nothing is filled with zeros |
+| gaps | 32/32 | missing days are named, "n of 7" is reported, nothing is filled with zeros |
 | duplicates | 16/16 | the latest check-in of a day wins; bad rows are rejected first; out-of-window rows are ignored |
 | numbers | 16/16 | averages, totals and week-over-week changes equal hand-computed values |
 | goal | 16/16 | exactly one measurable goal, with the expected wording |
 | quality | 16/16 | every reference recommendation passes the quality gate |
 | controls | 11/11 | deliberately bad recommendations FAIL the gate (the gate can fail) |
 | hebrew | 2/2 | the gate accepts well-formed Hebrew answers |
-| blueprint | 23/23 | Make blueprint v2 carries the week, de-duplication, coverage and prompt rules |
+| blueprint | 25/25 | Make blueprint v2 carries the week, de-duplication, coverage and prompt rules |
 | privacy | 3/3 | no personal identifiers, ids or keys in anything public |
 | demo | 12/12 | the interactive demo runs the same core, makes no network calls and carries the credit |
 
@@ -62,6 +62,7 @@ Each line re-introduces one realistic bug into a temporary copy of the core. The
 | M7 | sleep goal jumps far above the current average | caught by tests + evals |
 | M8 | bad rows are not rejected before de-duplication | caught by tests + evals |
 | M9 | a mood of 0 is accepted although the scale starts at 1 | caught by tests + evals |
+| M11 | the report labels a missing day as measured | caught by tests + evals |
 | M10 | goal ties break in the wrong order | caught by tests + evals |
 
 ## What this report does NOT cover

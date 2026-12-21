@@ -13,7 +13,7 @@ The first version took "the last seven rows" of the sheet. That is wrong wheneve
 | Situation | What happens now |
 |---|---|
 | The summary runs on a Sunday | It reports the **last complete Sunday–Saturday week**. The run day is never included. Running on any other weekday reports the same week. |
-| A day was skipped | Averages use the logged days only (a gap is never a zero). The summary says **"6 of 7 days"** and names the missing date. |
+| A day was skipped | Averages use the measured days only (a gap is never a zero). The report labels every one of the 7 days **measured** or **missing**, says **"6 of 7 days"** and names the missing date. |
 | Fewer than 4 days logged | No trends. The only goal is to log on at least 5 of 7 days. |
 | The form was sent twice on one day | The **latest** submission wins, and the summary says how many were collapsed. |
 | A check-in at 00:40 | Before 04:00 counts for the previous day. |
@@ -53,9 +53,9 @@ Make expressions can't be unit-tested, so the same rules also exist as a small d
 ## Tests and evals (all local, no network)
 
 ```
-npm test          # 44 unit tests
-npm run eval      # 147 eval checks in 11 suites
-npm run mutation  # re-introduces 10 realistic bugs; every one must be caught
+npm test          # 47 unit tests
+npm run eval      # 165 eval checks in 11 suites
+npm run mutation  # re-introduces 11 realistic bugs; every one must be caught
 npm run report    # runs everything and writes docs/TEST-REPORT.md
 ```
 
@@ -69,7 +69,7 @@ Full results: [docs/TEST-REPORT.md](docs/TEST-REPORT.md) (generated). Acceptance
 
 ## Make blueprint
 
-[`make/habit-manager.v2.json`](make/habit-manager.v2.json) is the corrected scenario (Gmail → Google Sheets → aggregator → Make AI → Google Sheets → Gmail) with the week filter, de-duplication, coverage and the new prompt. [`v1`](make/habit-manager.v1.json) is kept for comparison. Both contain placeholders only: import, then pick your own connections and replace `you@example.com`, `<SPREADSHEET_ID>` and `<FORM_ID>`.
+[`make/habit-manager.v2.json`](make/habit-manager.v2.json) is the corrected scenario (Gmail → Google Sheets → aggregator → Make AI → Google Sheets → Gmail) with the week filter, de-duplication, coverage and the new prompt. [`v1`](make/habit-manager.v1.json) is kept for comparison. Both contain placeholders only: import, then pick your own connections and replace `you@example.com`, `<SPREADSHEET_ID>` and `<FORM_ID>`. Add the headers **Days logged** (column G) and **Missing days** (column H) to the *Weekly Summary* tab first. The weekly e-mail lists all 7 days, each as a green ✓ *measured* or a red ✗ *missing*.
 
 > **Status.** v2 is checked by a contract suite (structure, references, rules in the prompt, placeholders). It has not been run in Make: nothing in this repo starts a live automation or any paid service.
 

@@ -38,6 +38,7 @@ A Google Form feeds a sheet. One row per submission, columns:
 - **R7** With **fewer than 4 logged days** no trend or pattern is claimed; the single goal is to log on at least 5 of 7 days.
 - **R8** A week-over-week change is shown only when **both** weeks have at least 4 logged days.
 - **R9** An empty week is reported as "0 of 7", not as an average of nothing.
+- **R9a** The weekly report shows each of the 7 days as either **measured** or **missing** — one label per day, in the e-mail (green ✓ / red ✗), the demo and the core (`dayStatus`). The *Weekly Summary* row also records the missing dates.
 
 ### 4.3 Duplicates and bad rows
 - **R10** Several submissions on the same day: the **latest** one wins (it is the correction). The number collapsed is reported.

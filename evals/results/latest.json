@@ -1,6 +1,6 @@
 {
-  "total": 147,
-  "passed": 147,
+  "total": 165,
+  "passed": 165,
   "suites": [
     {
       "suite": "window",
@@ -9,8 +9,8 @@
     },
     {
       "suite": "gaps",
-      "total": 16,
-      "passed": 16
+      "total": 32,
+      "passed": 32
     },
     {
       "suite": "duplicates",
@@ -44,8 +44,8 @@
     },
     {
       "suite": "blueprint",
-      "total": 23,
-      "passed": 23
+      "total": 25,
+      "passed": 25
     },
     {
       "suite": "privacy",
@@ -70,6 +70,12 @@
       "id": "C01-full-week",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C01-full-week:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -106,6 +112,12 @@
       "id": "C02-one-missing-day",
       "ok": true,
       "detail": "days 6/6, missing [\"2026-03-04\"], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C02-one-missing-day:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Thu 05, Fri 06, Sat 07 · Missing: Wed 04"
     },
     {
       "suite": "duplicates",
@@ -144,6 +156,12 @@
       "detail": "days 4/4, missing [\"2026-03-02\",\"2026-03-04\",\"2026-03-06\"], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C03-four-days-boundaries:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Tue 03, Thu 05, Sat 07 · Missing: Mon 02, Wed 04, Fri 06"
+    },
+    {
       "suite": "duplicates",
       "id": "C03-four-days-boundaries",
       "ok": true,
@@ -178,6 +196,12 @@
       "id": "C04-too-few-days",
       "ok": true,
       "detail": "days 3/3, missing [\"2026-03-01\",\"2026-03-03\",\"2026-03-04\",\"2026-03-06\"], sufficient false"
+    },
+    {
+      "suite": "gaps",
+      "id": "C04-too-few-days:day-labels",
+      "ok": true,
+      "detail": "Measured: Mon 02, Thu 05, Sat 07 · Missing: Sun 01, Tue 03, Wed 04, Fri 06"
     },
     {
       "suite": "duplicates",
@@ -216,6 +240,12 @@
       "detail": "days 0/0, missing [\"2026-03-01\",\"2026-03-02\",\"2026-03-03\",\"2026-03-04\",\"2026-03-05\",\"2026-03-06\",\"2026-03-07\"], sufficient false"
     },
     {
+      "suite": "gaps",
+      "id": "C05-empty-week:day-labels",
+      "ok": true,
+      "detail": "Measured: none · Missing: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07"
+    },
+    {
       "suite": "duplicates",
       "id": "C05-empty-week",
       "ok": true,
@@ -250,6 +280,12 @@
       "id": "C06-duplicates-same-day",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C06-duplicates-same-day:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -288,6 +324,12 @@
       "detail": "days 7/7, missing [], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C07-duplicates-out-of-order:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
+    },
+    {
       "suite": "duplicates",
       "id": "C07-duplicates-out-of-order",
       "ok": true,
@@ -322,6 +364,12 @@
       "id": "C08-after-midnight",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C08-after-midnight:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -360,6 +408,12 @@
       "detail": "days 7/7, missing [], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C09-other-weeks-ignored:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
+    },
+    {
       "suite": "duplicates",
       "id": "C09-other-weeks-ignored",
       "ok": true,
@@ -394,6 +448,12 @@
       "id": "C10-bad-rows-rejected",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C10-bad-rows-rejected:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -432,6 +492,12 @@
       "detail": "days 7/7, missing [], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C11-run-on-wednesday:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
+    },
+    {
       "suite": "duplicates",
       "id": "C11-run-on-wednesday",
       "ok": true,
@@ -466,6 +532,12 @@
       "id": "C12-year-boundary",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C12-year-boundary:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 27, Mon 28, Tue 29, Wed 30, Thu 31, Fri 01, Sat 02 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -504,6 +576,12 @@
       "detail": "days 7/7, missing [], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C13-leap-day:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 27, Mon 28, Tue 29, Wed 01, Thu 02, Fri 03, Sat 04 · Missing: none"
+    },
+    {
       "suite": "duplicates",
       "id": "C13-leap-day",
       "ok": true,
@@ -538,6 +616,12 @@
       "id": "C14-low-sleep",
       "ok": true,
       "detail": "days 7/7, missing [], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C14-low-sleep:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
     },
     {
       "suite": "duplicates",
@@ -576,6 +660,12 @@
       "detail": "days 7/7, missing [], sufficient true"
     },
     {
+      "suite": "gaps",
+      "id": "C15-pattern-and-water:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07 · Missing: none"
+    },
+    {
       "suite": "duplicates",
       "id": "C15-pattern-and-water",
       "ok": true,
@@ -610,6 +700,12 @@
       "id": "C16-gap-and-duplicate",
       "ok": true,
       "detail": "days 6/6, missing [\"2026-03-04\"], sufficient true"
+    },
+    {
+      "suite": "gaps",
+      "id": "C16-gap-and-duplicate:day-labels",
+      "ok": true,
+      "detail": "Measured: Sun 01, Mon 02, Tue 03, Thu 05, Fri 06, Sat 07 · Missing: Wed 04"
     },
     {
       "suite": "duplicates",
@@ -838,6 +934,18 @@
       "id": "prompt-length-cap",
       "ok": true,
       "detail": "/130 מילים/"
+    },
+    {
+      "suite": "blueprint",
+      "id": "email-day-table",
+      "ok": true,
+      "detail": "e-mail lists all 7 days, each as measured (green) or missing (red)"
+    },
+    {
+      "suite": "blueprint",
+      "id": "sheet-row-has-missing-days",
+      "ok": true,
+      "detail": "Weekly Summary row records the missing dates"
     },
     {
       "suite": "blueprint",

@@ -271,3 +271,25 @@ test('analyzeWeek: a late bad row cannot overwrite a good one', () => {
   assert.equal(a.diagnostics.rejected.length, 1);
   assert.equal(a.diagnostics.duplicatesCollapsed, 0);
 });
+
+// ---- Measured vs missing days in the report ---------------------------------
+test('dayStatus labels each of the 7 dates as measured or missing, never both', () => {
+  const s = Core.summarizeWeek(build(['2026-03-01', '2026-03-03', '2026-03-07']), wk);
+  const d = Core.dayStatus(s);
+  assert.equal(d.days.length, 7);
+  assert.deepEqual(d.days.map((x) => x.status), ['measured', 'missing', 'measured', 'missing', 'missing', 'missing', 'measured']);
+  assert.equal(d.measured, 3);
+  assert.equal(d.line, 'Measured: Sun 01, Tue 03, Sat 07 · Missing: Mon 02, Wed 04, Thu 05, Fri 06');
+});
+
+test('dayStatus on an empty or a full week', () => {
+  assert.equal(Core.dayStatus(Core.summarizeWeek([], wk)).line, 'Measured: none · Missing: Sun 01, Mon 02, Tue 03, Wed 04, Thu 05, Fri 06, Sat 07');
+  assert.match(Core.dayStatus(Core.summarizeWeek(build(full), wk)).line, /Missing: none$/);
+});
+
+test('a duplicate day is one measured day, and the measured count equals the coverage', () => {
+  const rows = [e('2026-03-03', 5, 0, 2, 2, '08:15:00'), ...full.map((d) => e(d, 7, 30, 6, 4))];
+  const a = Core.analyzeWeek(rows, '2026-03-08');
+  assert.equal(a.dayStatus.measured, a.summary.daysLogged);
+  assert.equal(a.dayStatus.days.filter((d) => d.status === 'measured').length, 7);
+});

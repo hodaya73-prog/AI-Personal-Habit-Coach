@@ -24,7 +24,8 @@ Each criterion names the test or eval that proves it. `npm run check` runs them 
 | AC-18 | Hebrew answers pass the same gate. | evals hebrew ×2 |
 | AC-19 | The Make blueprint v2 carries the week filter, 04:00 rule, validity ranges, de-duplication, coverage, and the prompt rules. | evals blueprint ×23 |
 | AC-20 | No e-mail, Google file id, connection id, token or key in anything public; the raw export is git-ignored. | evals privacy ×3 |
-| AC-21 | The tests notice real bugs: 10 injected bugs are all caught. | `npm run mutation` |
+| AC-21 | The tests notice real bugs: every injected bug is caught (11 of 11). | `npm run mutation` |
+| AC-23 | The weekly report distinguishes measured days from missing days, for all 7 dates; the e-mail template and the Weekly Summary row carry it. | unit: *dayStatus* ×3; evals gaps (*day-labels*) ×16; blueprint *email-day-table*, *sheet-row-has-missing-days*; mutation M11 |
 | AC-22 | Fictional data only; no paid service; no live automation. | SECURITY.md; manual review before approval |
 
 ## Manual acceptance (before publishing)

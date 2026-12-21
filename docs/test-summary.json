@@ -3,16 +3,16 @@
   "node": "v24.19.0",
   "pass": true,
   "unit": {
-    "total": 44,
-    "pass": 44,
+    "total": 47,
+    "pass": 47,
     "fail": 0
   },
   "evals": {
-    "total": 147,
-    "passed": 147
+    "total": 165,
+    "passed": 165
   },
   "mutation": {
-    "total": 10,
-    "caught": 10
+    "total": 11,
+    "caught": 11
   }
 }

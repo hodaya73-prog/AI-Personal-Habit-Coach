@@ -66,6 +66,11 @@
   .day.logged b, .day.logged small { color: var(--gold); }
   .day.missing { border-style: dashed; background: transparent; color: var(--muted); }
   .day.dup { box-shadow: inset 0 -4px 0 var(--gold); }
+  .legend { font-size: 14px; color: var(--muted); margin: -6px 0 14px; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin: 0 4px 0 10px; }
+  .sw:first-child { margin-left: 0; }
+  .sw-on { background: var(--black); }
+  .sw-off { border: 2px dashed var(--gold-deep); }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 14px; }
   .tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
   .tile small { display: block; color: var(--muted); font-size: 12px; }
@@ -125,6 +130,7 @@
       <h2 id="h-out">3 · The weekly summary</h2>
       <div id="out" aria-live="polite">
         <div class="strip" id="strip"></div>
+        <p class="legend" id="legend"><span class="sw sw-on"></span> measured day <span class="sw sw-off"></span> missing day — never counted as zero</p>
         <div class="tiles" id="tiles"></div>
         <ul class="say" id="say"></ul>
         <p class="diag" id="diag"></p>
@@ -249,13 +255,13 @@
     var strip = $('strip'); strip.textContent = '';
     Core.datesBetween(w.start, w.end).forEach(function (d) {
       var n = perDate[d] || 0, cls = n === 0 ? 'missing' : (n > 1 ? 'logged dup' : 'logged');
-      strip.appendChild(el('div', { 'class': 'day ' + cls }, [el('b', { text: Core.dayName(d) }), el('span', { text: d.slice(8) }), el('small', { text: n === 0 ? 'missing' : (n > 1 ? n + ' sent, latest used' : 'logged') })]));
+      strip.appendChild(el('div', { 'class': 'day ' + cls }, [el('b', { text: Core.dayName(d) }), el('span', { text: d.slice(8) }), el('small', { text: n === 0 ? 'missing' : (n > 1 ? n + ' sent, latest used' : 'measured') })]));
     });
 
     var s = a.summary;
     var tiles = $('tiles'); tiles.textContent = '';
     function tile(l, v) { tiles.appendChild(el('div', { 'class': 'tile' }, [el('small', { text: l }), el('strong', { text: v })])); }
-    tile('Days logged', s.coverage);
+    tile('Days measured', s.coverage);
     tile('Sleep (avg)', s.avgSleep == null ? '—' : s.avgSleep + ' h');
     tile('Sport (total)', s.sportTotal + ' min');
     tile('Water (avg)', s.avgWater == null ? '—' : String(s.avgWater));
@@ -272,7 +278,7 @@
     if (d.duplicatesCollapsed) parts.push(d.duplicatesCollapsed + ' same-day duplicate' + (d.duplicatesCollapsed > 1 ? 's' : '') + ' collapsed (latest kept)');
     if (d.rejected.length) parts.push(d.rejected.length + ' rejected');
     if (d.outsideWindow) parts.push(d.outsideWindow + ' outside this week, ignored');
-    if (s.missingDates.length) parts.push('missing: ' + s.missingDates.join(', '));
+    parts.push(a.dayStatus.line);
     $('diag').textContent = parts.join(' · ');
 
     renderGate(a);

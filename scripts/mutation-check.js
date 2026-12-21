@@ -24,6 +24,7 @@ const MUTATIONS = [
   { id: 'M7', bug: 'sleep goal jumps far above the current average', from: 'ceilHalf(s.avgSleep + 0.25)', to: 'ceilHalf(s.avgSleep + 2)' },
   { id: 'M8', bug: 'bad rows are not rejected before de-duplication', from: "if (Number.isNaN(n)) {", to: 'if (false) {' },
   { id: 'M9', bug: 'a mood of 0 is accepted although the scale starts at 1', from: 'mood: [1, 5]', to: 'mood: [0, 5]' },
+  { id: 'M11', bug: 'the report labels a missing day as measured', from: "status: measured.has(date) ? 'measured' : 'missing'", to: "status: 'measured'" },
   { id: 'M10', bug: 'goal ties break in the wrong order', from: 'g.gap > b.gap + 1e-9 ? g : b', to: 'g.gap >= b.gap ? g : b' },
 ];
 

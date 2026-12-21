@@ -57,6 +57,10 @@ module.exports = ({ record, ROOT }) => {
   };
   for (const [id, re] of Object.entries(rules)) check(id, re.test(prompt), String(re));
 
+  const mail = byId[6].mapper.content;
+  check('email-day-table', (mail.match(/✓ נמדד/g) || []).length === 7 && (mail.match(/✗ חסר/g) || []).length === 7 && (mail.match(/<tr>/g) || []).length === 7
+    && mail.includes('#2F6B3A') && mail.includes('#9B2C20'), 'e-mail lists all 7 days, each as measured (green) or missing (red)');
+  check('sheet-row-has-missing-days', typeof byId[5].mapper.values['7'] === 'string' && byId[5].mapper.values['7'].includes('contains(map(distinct'), 'Weekly Summary row records the missing dates');
   check('summary-row-has-week-and-coverage', byId[5].mapper.values['0'].includes('addDays(now; -7)') && byId[5].mapper.values['6'].includes('of 7'), 'row starts with the week start and ends with days logged');
 
   const placeholders = ['<GMAIL_CONNECTION>', '<GOOGLE_SHEETS_CONNECTION>', '<MAKE_AI_CONNECTION>', '<SPREADSHEET_ID>', '<FORM_ID>', 'you@example.com'];

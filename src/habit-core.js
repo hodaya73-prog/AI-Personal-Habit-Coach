@@ -316,6 +316,21 @@
     return { goal: g, text: lines.join('\n'), lines };
   }
 
+  /**
+   * Day-by-day view of the week for the report: every one of the 7 dates is either
+   * "measured" (a check-in counts for it) or "missing". Never anything in between.
+   */
+  function dayStatus(summary) {
+    const measured = new Set(summary.days.map((e) => e.date));
+    const days = datesBetween(summary.week.start, summary.week.end).map((date) => ({
+      date,
+      weekday: dayName(date),
+      status: measured.has(date) ? 'measured' : 'missing',
+    }));
+    const part = (st) => days.filter((d) => d.status === st).map((d) => `${d.weekday} ${d.date.slice(8)}`).join(', ') || 'none';
+    return { days, measured: days.filter((d) => d.status === 'measured').length, line: `Measured: ${part('measured')} · Missing: ${part('missing')}` };
+  }
+
   /** Whole pipeline: raw rows in, week report out. */
   function analyzeWeek(rows, runDate) {
     const week = reportingWeek(runDate);
@@ -327,6 +342,7 @@
     const insight = buildInsight(summary, change);
     return {
       week, summary, previous, change, insight,
+      dayStatus: dayStatus(summary),
       diagnostics: {
         rowsRead: rows.length,
         rejected,
@@ -341,6 +357,6 @@
     RULES, METRICS,
     addDays, dayOfWeek, dayName, datesBetween, reportingWeek,
     parseTimestamp, toNumber, normalizeEntries, dedupe, summarizeWeek, compareWeeks,
-    moodPattern, chooseGoal, buildInsight, analyzeWeek,
+    moodPattern, chooseGoal, buildInsight, dayStatus, analyzeWeek,
   };
 });

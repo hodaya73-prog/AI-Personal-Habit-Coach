@@ -49,6 +49,10 @@ for (const c of cases) {
   record('gaps', c.id, s.daysLogged === e.daysLogged && same(s.missingDates, e.missing) && s.sufficientData === e.sufficient,
     `days ${s.daysLogged}/${e.daysLogged}, missing ${show(s.missingDates)}, sufficient ${s.sufficientData}`);
 
+  const wantStatus = Core.datesBetween(e.start, e.end).map((d) => (e.missing.includes(d) ? 'missing' : 'measured'));
+  record('gaps', c.id + ':day-labels', same(a.dayStatus.days.map((x) => x.status), wantStatus) && a.dayStatus.measured === e.daysLogged,
+    a.dayStatus.line);
+
   const dupOk = a.diagnostics.duplicatesCollapsed === e.duplicatesCollapsed
     && (e.collapsedDates === undefined || same(a.diagnostics.collapsedDates, e.collapsedDates))
     && a.diagnostics.rejected.length === e.rejected

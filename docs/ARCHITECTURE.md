@@ -32,8 +32,8 @@ Make expressions cannot be unit-tested. `src/habit-core.js` implements exactly t
 - **the quality gate** (`src/rec-lint.js`): checks any recommendation text, from the core or from Make's AI.
 
 ```
-src/habit-core.js ──▶ tests/        (44 unit tests)
-        │──────────▶ evals/         (147 checks in the public repo, 11 suites)
+src/habit-core.js ──▶ tests/        (unit tests)
+        │──────────▶ evals/         (11 suites)
         │──────────▶ demo (docs/)   (same file, in the browser)
 src/rec-lint.js  ──▶ evals/controls (bad texts must fail)
 make/*.json      ──▶ evals/suite-blueprint (contract) + suite-privacy (no ids)
